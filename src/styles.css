@@ -1,0 +1,592 @@
+:root {
+  --paper: #f6f1e7;
+  --surface: #fffcf5;
+  --ink: #22201c;
+  --muted: #5f594e;
+  --border: #ddd2bd;
+  --outline: #bfb39b;
+  --track: #e2d9c8;
+  --red: #a32e24;
+  --red-dark: #7d221b;
+  --progress: #b3362b;
+  --flame: #c9472f;
+  --sans: 'Inter Variable', 'PingFang SC', sans-serif;
+  --serif: 'Noto Serif SC', 'PingFang SC', serif;
+  --hanzi: 'PingFang SC', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior: none;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Screens */
+
+.screen {
+  --top: 64px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 430px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: var(--top) 24px max(32px, env(safe-area-inset-bottom));
+}
+
+.settings,
+.study {
+  --top: 48px;
+}
+
+/* The design's top spacing includes the 47px iPhone status bar. */
+@media (display-mode: standalone) {
+  .screen {
+    padding-top: calc(var(--top) - 47px + env(safe-area-inset-top));
+  }
+
+  .gear {
+    top: calc(19px + env(safe-area-inset-top)) !important;
+  }
+}
+
+h1 {
+  font: 600 34px var(--serif);
+}
+
+h2 {
+  font-size: 17px;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scrollbar-width: none;
+}
+
+.muted {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.panel {
+  flex: none;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.nav button {
+  padding: 12px;
+  color: var(--muted);
+}
+
+.nav [aria-current] {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* Buttons */
+
+.primary,
+.secondary {
+  flex: none;
+  height: 56px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.primary {
+  background: var(--red);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+.primary:active {
+  background: var(--red-dark);
+}
+
+.secondary {
+  border: 1px solid var(--outline);
+  font-weight: 500;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+}
+
+.close {
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+  text-align: left;
+}
+
+/* Home */
+
+.update {
+  height: 44px;
+  border-color: var(--red);
+  color: var(--red);
+  font-size: 15px;
+}
+
+.update:active {
+  background: var(--red);
+  color: var(--surface);
+}
+
+/* Only with a mouse: on a phone, hover would stay on after a tap. */
+@media (hover: hover) {
+  .update:hover {
+    background: var(--red);
+    color: var(--surface);
+  }
+}
+
+.gear {
+  position: absolute;
+  top: 66px;
+  right: 24px;
+}
+
+.today {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.today-count {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.today-number {
+  font: 600 72px var(--serif);
+  color: var(--ink);
+}
+
+.today .primary {
+  font-size: 17px;
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.done-title {
+  font: 600 24px var(--serif);
+}
+
+.done button {
+  margin-top: 4px;
+}
+
+.done .secondary {
+  height: 52px;
+  font-weight: 600;
+}
+
+.today + section {
+  margin-top: 8px;
+}
+
+.done + section .decks button {
+  min-height: 64px;
+}
+
+.decks {
+  margin-top: 24px;
+  list-style: none;
+}
+
+.decks button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.decks button:disabled {
+  opacity: 1;
+}
+
+.decks .muted {
+  flex: none;
+  font-size: 16px;
+}
+
+/* Study */
+
+.study {
+  gap: 20px;
+}
+
+.progress {
+  flex: none;
+  height: 3px;
+  background: var(--track);
+}
+
+.progress div {
+  height: 3px;
+  background: var(--progress);
+  transition: width 0.2s;
+}
+
+.card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow-y: auto;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Auto margins center the content but still let a long card scroll from its top. */
+.card-inner {
+  margin: auto;
+}
+
+.card-inner,
+.answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  text-align: center;
+}
+
+.answer[data-hidden='true'] {
+  visibility: hidden;
+}
+
+.hanzi {
+  font-family: var(--hanzi);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.pinyin {
+  font-size: 28px;
+  color: var(--red);
+}
+
+.meaning {
+  font-size: 20px;
+  /* Characters with several readings have one line for each. */
+  white-space: pre-line;
+}
+
+.rule {
+  width: 48px;
+  height: 1px;
+  background: var(--border);
+}
+
+.example {
+  font: 400 22px var(--serif);
+}
+
+.grades {
+  flex: none;
+  height: 56px;
+}
+
+.grades button {
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.grades [data-pressed='true'] {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+.error {
+  color: var(--red);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* Settings */
+
+.settings,
+.settings .content {
+  gap: 14px;
+}
+
+.settings h1 {
+  font-size: 30px;
+}
+
+.back {
+  justify-content: flex-start;
+}
+
+.settings h2 {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.slider {
+  flex: none;
+  display: block;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.slider-value {
+  font: 600 28px var(--serif);
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  /* The knob's center, not its edge, marks the value, so it overhangs both ends. */
+  width: calc(100% + 28px);
+  height: 28px;
+  margin: 8px -14px 0;
+  background: linear-gradient(
+      to right,
+      var(--red) var(--filled),
+      var(--track) var(--filled)
+    )
+    center / calc(100% - 28px) 4px no-repeat;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--red);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--red);
+}
+
+/* Progress */
+
+.stat {
+  padding: 20px 20px 40px;
+}
+
+.stat-number {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 40px var(--serif);
+}
+
+.backup-title {
+  margin-top: 8px;
+}
+
+/* Sheets */
+
+.sheet {
+  width: 100%;
+  max-width: 430px;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  color: inherit;
+}
+
+.sheet::backdrop {
+  background: rgb(34 32 28 / 0.45);
+}
+
+.sheet-body,
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sheet-body {
+  padding: 16px 24px max(32px, env(safe-area-inset-bottom));
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet-head h2 {
+  font: 600 24px var(--serif);
+}
+
+.sheet-head .close {
+  text-align: right;
+}
+
+.sheet p {
+  line-height: 1.5;
+}
+
+.amounts-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.amounts-head .muted {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.amount {
+  height: 52px;
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.amount[aria-pressed='true'] {
+  border: 2px solid var(--red);
+}
+
+.skipped {
+  list-style: none;
+  font-size: 15px;
+}
+
+.skipped li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.skipped span {
+  flex: none;
+  color: var(--muted);
+}
+
+.text-input {
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--outline);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: 400 17px var(--sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress div {
+    transition: none;
+  }
+}

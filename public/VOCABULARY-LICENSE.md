@@ -1,6 +1,6 @@
 # Vocabulary credits and license
 
-This covers `vocabulary.csv`, the flashcard data that ships with yinji. It combines two
+This covers `vocabulary.csv`, the flashcard data that ships with study hanzi. It combines two
 sources: the HSK 3.0 character list and the CC-CEDICT dictionary.
 
 **`vocabulary.csv` is licensed under the
@@ -33,7 +33,7 @@ CC-CEDICT is provided as is, without warranties; see the license for details.
 ## What was changed
 
 The data was combined and shortened by
-[`scripts/build-vocabulary.py`](https://github.com/elainesyqian/yinji/blob/main/scripts/build-vocabulary.py):
+[`scripts/build-vocabulary.py`](https://github.com/elainesyqian/study-hanzi/blob/main/scripts/build-vocabulary.py):
 
 - One card was made for each of the 3,000 HSK 3.0 characters, in one deck per level.
 - Only readings used in HSK 3.0 words are kept, or one dictionary reading if there are none.
@@ -44,7 +44,7 @@ The data was combined and shortened by
 - A sample word is added to tell apart the readings of characters that have several.
 - Up to five HSK 3.0 example words are chosen per character, each with one short meaning.
 
-Neither the HSK list's authors, CC-CEDICT, MDBG nor the Ministry of Education endorses yinji.
+Neither the HSK list's authors, CC-CEDICT, MDBG nor the Ministry of Education endorses study hanzi.
 
 ## MIT License (hsk30)
 

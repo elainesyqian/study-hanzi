@@ -6,4 +6,5 @@ dist
 .claude
 
 # Personal progress exported from the app: never commit
+study-hanzi-backup-*.json
 yinji-backup-*.json

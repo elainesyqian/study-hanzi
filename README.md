@@ -1,4 +1,6 @@
-# yinji
+# study hanzi
+
+Live at <https://study-hanzi.vercel.app>.
 
 Hanzi flashcards with spaced repetition. Add it to an iPhone Home Screen and study offline.
 
@@ -43,7 +45,9 @@ python3 scripts/build-vocabulary.py path/to/hsk30 path/to/cedict_ts.u8
 ## Progress
 
 Reviews and settings are stored only on the device, never in this repository. Export a
-backup regularly from the Progress screen. `yinji-backup-*.json` files are git-ignored.
+backup regularly from the Progress screen. `study-hanzi-backup-*.json` files are git-ignored.
+
+The site uses Vercel Web Analytics to count visits. Cards, reviews and settings are not sent.
 
 ## How it works
 

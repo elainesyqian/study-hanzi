@@ -3,6 +3,7 @@ import { dayKey } from './time'
 import type { CardRow, DeckRow, ReviewRow, SettingsRow } from './types'
 
 interface Backup {
+  /** The app's first name, kept so older backups still restore. */
   app: 'yinji'
   version: 1
   exportedAt: number
@@ -24,7 +25,7 @@ export async function createBackup(now = Date.now()): Promise<File> {
     reviews: await db.reviews.toArray(),
     settings: { ...(await getSettings()), lastBackupAt: now },
   }))
-  return new File([JSON.stringify(backup)], `yinji-backup-${dayKey(now)}.json`, {
+  return new File([JSON.stringify(backup)], `study-hanzi-backup-${dayKey(now)}.json`, {
     type: 'application/json',
   })
 }
@@ -51,13 +52,13 @@ export function parseBackup(text: string): Backup {
   try {
     data = JSON.parse(text)
   } catch {
-    throw new RestoreError('This file isn’t a yinji backup.')
+    throw new RestoreError('This file isn’t a study hanzi backup.')
   }
   if (!isObject(data) || data.app !== 'yinji') {
-    throw new RestoreError('This file isn’t a yinji backup.')
+    throw new RestoreError('This file isn’t a study hanzi backup.')
   }
   if (data.version !== 1) {
-    throw new RestoreError('This backup was made by a newer version of yinji. Update the app first.')
+    throw new RestoreError('This backup was made by a newer version of study hanzi. Update the app first.')
   }
   const { cards, decks, reviews, settings } = data
   const deckNames = new Set(

@@ -16,8 +16,8 @@ export default defineConfig({
         globIgnores: ['**/inter-{cyrillic,greek,vietnamese}*'],
       },
       manifest: {
-        name: 'yinji',
-        short_name: 'yinji',
+        name: 'study hanzi',
+        short_name: 'study hanzi',
         description: 'Hanzi flashcards with spaced repetition',
         display: 'standalone',
         orientation: 'portrait',

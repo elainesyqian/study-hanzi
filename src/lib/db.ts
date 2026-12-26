@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { CardRow, DeckRow, ReviewRow, SettingsRow } from './types'
 
+// The app's first name. Renaming the database would hide everyone's saved progress.
 export const db = new Dexie('yinji') as Dexie & {
   cards: EntityTable<CardRow, 'id'>
   decks: EntityTable<DeckRow, 'name'>
